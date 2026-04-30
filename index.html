@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Apostila Completa | Suporte ao Cliente | Thalya Barreto</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Georgia', serif;
+            background: #f0f2f5;
+            color: #1a2a3a;
+            line-height: 1.7;
+        }
+
+        .book-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Capa do livro */
+        .capa {
+            background: linear-gradient(135deg, #0a2a3b, #1a5a7a);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 8px solid #f0a500;
+            position: relative;
+        }
+
+        .capa h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .capa p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Sumário */
+        .sumario {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .sumario h2 {
+            color: #1a5a7a;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .sumario-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 0.8rem;
+        }
+
+        .sumario-item {
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .sumario-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        /* Navegação principal */
+        .chapter-nav {
+            background: #1a5a7a;
+            padding: 0.8rem 1rem;
+            overflow-x: auto;
+            white-space: nowrap;
+            display: flex;
+            gap: 0.3rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .chapter-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            padding: 0.6rem 1.2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.2s;
+            color: white;
+        }
+
+        .chapter-btn:hover {
+            background: rgba(255,255,255,0.4);
+        }
+
+        .chapter-btn.active {
+            background: #f0a500;
+            color: #1a2a3a;
+        }
+
+        /* Conteúdo principal */
+        .content-area {
+            padding: 2.5rem;
+        }
+
+        .chapter {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .chapter.active-chapter {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .chapter h2 {
+            color: #1a5a7a;
+            border-left: 6px solid #f0a500;
+            padding-left: 1.2rem;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .chapter h3 {
+            margin: 1.8rem 0 0.8rem 0;
+            color: #2c5282;
+            font-size: 1.4rem;
+        }
+
+        .chapter h4 {
+            margin: 1.2rem 0 0.5rem 0;
+            color: #3a6b92;
+            font-size: 1.2rem;
+        }
+
+        .chapter p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .chapter ul, .chapter ol {
+            margin: 1rem 0 1rem 2rem;
+        }
+
+        .chapter li {
+            margin: 0.5rem 0;
+        }
+
+        .dica, .exemplo, .atencao, .saibamais, .exercicio {
+            padding: 1.2rem;
+            margin: 1.5rem 0;
+            border-radius: 12px;
+        }
+
+        .dica {
+            background: #fff8e7;
+            border-left: 6px solid #f0a500;
+        }
+
+        .exemplo {
+            background: #e8f4f8;
+            border-left: 6px solid #1a5a7a;
+        }
+
+        .atencao {
+            background: #fee2e2;
+            border-left: 6px solid #dc2626;
+        }
+
+        .saibamais {
+            background: #e6f7e6;
+            border-left: 6px solid #10b981;
+        }
+
+        .exercicio {
+            background: #f3e8ff;
+            border-left: 6px solid #8b5cf6;
+        }
+
+        .citacao {
+            font-style: italic;
+            padding: 1rem 2rem;
+            background: #f8f9fa;
+            border-radius: 12px;
+            margin: 1rem 0;
+            color: #4a5568;
+            border-left: 4px solid #cbd5e0;
+        }
+
+        .lista-verificacao {
+            background: #f0fdf4;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+        }
+
+        .lista-verificacao li {
+            margin: 0.5rem 0;
+        }
+
+        .check-concluido {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin: 2rem 0 1rem 0;
+            padding: 0.8rem 1.2rem;
+            background: #e9ecef;
+            border-radius: 40px;
+            width: fit-content;
+        }
+
+        .check-concluido label {
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+        }
+
+        .footer-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #e9ecef;
+        }
+
+        .nav-btn {
+            background: #1a5a7a;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: 600;
+        }
+
+        .nav-btn:hover {
+            background: #0f3b4f;
+            transform: translateY(-2px);
+        }
+
+        /* Barra de progresso */
+        .progress-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: #e0e0e0;
+            z-index: 1000;
+        }
+
+        .progress-bar-fill {
+            height: 5px;
+            background: #f0a500;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        /* Glossário */
+        .glossario-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .glossario-termo {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+            border-bottom: 2px solid #1a5a7a;
+        }
+
+        .glossario-termo strong {
+            color: #1a5a7a;
+            font-size: 1.1rem;
+        }
+
+        /* Chat IA */
+        .chat-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 350px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            max-height: 480px;
+            z-index: 1000;
+            border: 1px solid #e2e8f0;
+            transition: 0.3s;
+        }
+
+        .chat-header {
+            background: #1a5a7a;
+            color: white;
+            padding: 0.8rem 1rem;
+            border-radius: 20px 20px 0 0;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .chat-messages {
+            padding: 1rem;
+            height: 300px;
+            overflow-y: auto;
+            font-size: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: #f8f9fa;
+        }
+
+        .chat-input-area {
+            display: flex;
+            padding: 0.8rem;
+            border-top: 1px solid #ddd;
+            background: white;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 0.6rem;
+            border: 1px solid #ccc;
+            border-radius: 25px;
+            outline: none;
+        }
+
+        .chat-input-area button {
+            background: #1a5a7a;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 0 1rem;
+            margin-left: 8px;
+            cursor: pointer;
+        }
+
+        .msg-bot, .msg-user {
+            max-width: 85%;
+            padding: 8px 12px;
+            border-radius: 18px;
+        }
+
+        .msg-bot {
+            background: #e9ecef;
+            align-self: flex-start;
+        }
+
+        .msg-user {
+            background: #1a5a7a;
+            color: white;
+            align-self: flex-end;
+        }
+
+        .minimized {
+            height: 50px;
+            overflow: hidden;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: #0a2a3b;
+            color: #cbd5e1;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .content-area {
+                padding: 1.2rem;
+            }
+            .capa h1 {
+                font-size: 2rem;
+            }
+            .chat-float {
+                width: 280px;
+                right: 10px;
+                bottom: 10px;
+            }
+        }
+
+        @media print {
+            .chapter-nav, .chat-float, .footer-nav, .progress-wrapper {
+                display: none;
+            }
+            .chapter {
+                display: block !important;
+                page-break-after: always;
+            }
+            .capa {
+                page-break-after: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="progress-wrapper">
+    <div class="progress-bar-fill" id="progressFill"></div>
+</div>
+
+<div class="book-container">
+    <!-- CAPA -->
+    <div class="capa">
+        <h1>📘 Apostila Completa de<br>Suporte ao Cliente</h1>
+        <p>Do atendimento básico à excelência no relacionamento com o cliente</p>
+    </div>
+
+    <!-- SUMÁRIO INTERATIVO -->
+    <div class="sumario">
+        <h2>📑 Sumário</h2>
+        <div class="sumario-grid" id="sumarioLinks">
+            <div class="sumario-item" data-chapter="0">📖 Introdução ao Suporte ao Cliente</div>
+            <div class="sumario-item" data-chapter="1">1. Fundamentos do Atendimento</div>
+            <div class="sumario-item" data-chapter="2">2. Técnicas Avançadas de Comunicação</div>
+            <div class="sumario-item" data-chapter="3">3. Resolução de Conflitos</div>
+            <div class="sumario-item" data-chapter="4">4. Métricas, KPIs e Ferramentas</div>
+            <div class="sumario-item" data-chapter="5">5. Autocuidado e Saúde Mental</div>
+            <div class="sumario-item" data-chapter="6">6. Atendimento Omnichannel</div>
+            <div class="sumario-item" data-chapter="7">7. Feedback e NPS</div>
+            <div class="sumario-item" data-chapter="8">8. LGPD no Atendimento</div>
+            <div class="sumario-item" data-chapter="9">9. Atendimento Proativo</div>
+            <div class="sumario-item" data-chapter="10">10. Glossário Completo</div>
+        </div>
+    </div>
+
+    <!-- NAVEGAÇÃO DOS CAPÍTULOS -->
+    <div class="chapter-nav" id="chapterNav"></div>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div class="content-area" id="contentArea"></div>
+
+    <footer>
+        <p>📖 Apostila Completa de Suporte ao Cliente | Thalya Barreto</p>
+    </footer>
+</div>
+
+<!-- CHAT IA -->
+<div class="chat-float" id="chatFloat">
+    <div class="chat-header" onclick="toggleChat()">
+        <span>🤖 IA de Estudos - Suporte ao Cliente</span>
+        <span>▼</span>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+        <div class="msg-bot">Olá! Sou sua assistente pessoal de estudos. Pergunte sobre qualquer tema da apostila: atendimento, empatia, conflitos, métricas, NPS, LGPD, omnichannel, etc.</div>
+    </div>
+    <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Digite sua dúvida...">
+        <button onclick="sendChat()">Enviar</button>
+    </div>
+</div>
+
+<script>
+    // ==================== CONTEÚDO COMPLETO DOS CAPÍTULOS ====================
+    
+    const chaptersData = [
+        { // Capítulo 0 - Introdução
+            title: "📖 Introdução ao Suporte ao Cliente",
+            content: `
+                <h2>📖 Introdução ao Suporte ao Cliente</h2>
+                
+                <p>O suporte ao cliente é uma das áreas mais estratégicas de qualquer empresa. Não se trata apenas de resolver problemas, mas de construir relacionamentos duradouros e transformar clientes em defensores da marca.</p>
+                
+                <h3>Por que o suporte ao cliente é tão importante?</h3>
+                <p>Estudos mostram que <strong>86% dos consumidores pagam mais por uma experiência melhor</strong>. Além disso, 73% dos clientes permanecem leais a uma marca por causa de atendentes amigáveis. O suporte não é um custo – é um investimento em retenção e reputação.</p>
+                
+                <div class="citacao">
+                    "Seus clientes mais insatisfeitos são sua maior fonte de aprendizado." – Bill Gates
+                </div>
+                
+                <h3>Evolução do atendimento ao cliente</h3>
+                <p>Antigamente, o atendimento era reativo (esperava o cliente reclamar). Hoje, o suporte moderno é proativo, omnichannel e orientado por dados. As empresas que entendem isso ganham vantagem competitiva significativa.</p>
+                
+                <h3>Os 5 pilares do atendimento de excelência</h3>
+                <ul>
+                    <li><strong>1. Acessibilidade:</strong> o cliente precisa encontrar você facilmente</li>
+                    <li><strong>2. Velocidade:</strong> resposta rápida, mesmo que seja "estou analisando"</li>
+                    <li><strong>3. Clareza:</strong> comunicação simples, sem jargões</li>
+                    <li><strong>4. Empatia:</strong> tratar o cliente como gostaria de ser tratado</li>
+                    <li><strong>5. Resolutividade:</strong> resolver de verdade, não enrolar</li>
+                </ul>
+                
+                <div class="dica">
+                    💡 <strong>Dica de ouro:</strong> Um cliente bem atendido conta para 5 pessoas. Um cliente mal atendido conta para 20. Invista no primeiro contato!
+                </div>
+                
+                <div class="exercicio">
+                    ✏️ <strong>Exercício de reflexão:</strong><br>
+                    Pense em uma experiência de atendimento que você teve (boa ou ruim). O que fez a diferença? Anote 3 pontos que você levaria para seu trabalho.
+                </div>
+                
+                <div class="check-concluido">
+                    <input type="checkbox" id="check0" onchange="marcarConcluido(0)">
+                    <label for="check0">✅ Marcar capítulo como concluído</label>
+                </div>
+            `
+        },
+        { // Capítulo 1 - Fundamentos
+            title: "1. Fundamentos do Atendimento",
+            content: `
+                <h2>1. Fundamentos do Atendimento ao Cliente</h2>
+                
+                <h3>🧠 Empatia: a habilidade mais importante</h3>
+                <p>Empatia não é simpatia. É a capacidade de compreender as emoções do outro sem necessariamente concordar. No atendimento, a empatia reduz a frustração do cliente em até 40%.</p>
+                <p><strong>Como praticar empatia no atendimento:</strong><br>
+                - Valide os sentimentos: "Compreendo como isso pode ser frustrante"<br>
+                - Use a escuta ativa: parafraseie o que o cliente disse<br>
+                - Evite interromper: deixe o cliente desabafar antes de oferecer solução</p>
+                
+                <div class="exemplo">
+                    🗣️ <strong>Exemplo prático de empatia:</strong><br>
+                    Cliente: "Já faz uma semana que estou tentando resolver isso!"<br>
+                    ❌ Sem empatia: "O prazo é de até 10 dias úteis."<br>
+                    ✅ Com empatia: "Uma semana é muito tempo esperando, realmente lamento. Vamos priorizar seu caso agora."
+                </div>
+                
+                <h3>👂 Escuta ativa</h3>
+                <p>Escuta ativa é mais do que ouvir – é demonstrar que você está prestando atenção. Técnicas incluem:</p>
+                <ul>
+                    <li><strong>Paráfrase:</strong> "Se entendi bem, o problema começou quando..."</li>
+                    <li><strong>Resumo:</strong> "Então você está enfrentando X, Y e Z, correto?"</li>
+                    <li><strong>Perguntas abertas:</strong> "Pode me dar mais detalhes sobre isso?"</li>
+                    <li><strong>Sinais não-verbais (em chamadas):</strong> "Hum hum", "Entendi"</li>
+                </ul>
+                
+                <h3>⚡ Responsividade e agilidade</h3>
+                <p>Velocidade importa, mas não à custa da qualidade. O ideal é responder em até 2 horas para e-mails e em minutos para chats. Se não tiver a solução imediata, comunique: "Vou analisar e retorno em até 30 minutos".</p>
+                
+                <div class="atencao">
+                    ⚠️ <strong>Atenção:</strong> Nunca deixe o cliente no vácuo. Um feedback de status ("estou trabalhando nisso") já reduz a ansiedade em 70%.
+                </div>
+                
+                <div class="lista-verificacao">
+                    ✅ <strong>Checklist do atendimento fundamental:</strong><br>
+                    □ Eu validei o sentimento do cliente?<br>
+                    □ Eu ouvi sem interromper?<br>
+                    □ Eu confirmei que entendi o problema?<br>
+                    □ Eu ofereci uma solução clara?<br>
+                    □ Eu garanti que o cliente saiu satisfeito?
+                </div>
+                
+                <div class="check-concluido">
+                    <input type="checkbox" id="check1" onchange="marcarConcluido(1)">
+                    <label for="check1">✅ Marcar capítulo como concluído</label>
+                </div>
+            `
+        },
+        { // Capítulo 2 - Comunicação
+            title: "2. Técnicas Avançadas de Comunicação",
+            content: `
+                <h2>2. Técnicas Avançadas de Comunicação</h2>
+                
+                <h3>🟢 Linguagem positiva</h3>
+                <p>A forma como você enquadra a mensagem muda completamente a percepção do cliente. Compare:</p>
+                <ul>
+                    <li>❌ "Não podemos trocar porque passou do prazo"</li>
+                    <li>✅ "Podemos analisar uma exceção, mas o prazo regular já passou. Vou verificar o que é possível"</li>
+                </ul>
+                <ul>
+                    <li>❌ "Você não preencheu o formulário corretamente"</li>
+                    <li>✅ "Para agilizar, pode me enviar os dados que faltam?"</li>
+                </ul>
+                
+                <h3>🔧 A técnica do "E" no lugar do "MAS"</h3>
+                <div class="dica">
+                    Substitua "mas" por "e". Isso elimina a sensação de contraposição.<br><br>
+                    "Eu entendo sua frustração, <strong>mas</strong> minha mão está atada pelas regras." → "Eu entendo sua frustração, <strong>e</strong> vou buscar uma alternativa dentro das regras."
+                </div>
+                
+                <h3>📝 Tom de voz escrito (e-mail, chat, WhatsApp)</h3>
+                <p>No texto, o tom é tudo. Regras de ouro:</p>
+                <ul>
+                    <li>Use nome do cliente (personalização)</li>
+                    <li>Evite CAPS LOCK (gritar)</li>
+                    <li>Não use muitas exclamações (parece artificial)</li>
+                    <li>Frases curtas e parágrafos pequenos</li>
+                    <li>Emojis apenas se o perfil do cliente permitir (nunca em situações sérias)</li>
+                </ul>
+                
+                <div class="exemplo">
+                    📧 <strong>Exemplo de e-mail bem escrito:</strong><br><br>
+                    "Olá Maria, bom dia!<br><br>
+                    Recebi sua solicitação sobre o pedido #12345. Estou analisando e retorno para você em até 2 horas com uma solução.<br><br>
+                    Agradeço pela paciência!<br>
+                    Atenciosamente,<br>
+                    João - Suporte"
+                </div>
+                
+                <div class="check-concluido">
+                    <input type="checkbox" id="check2" onchange="marcarConcluido(2)">
+                    <label for="check2">✅ Marcar capítulo como concluído</label>
+                </div>
+            `
+        },
+        { // Capítulo 3 - Resolução de Conflitos
+            title: "3. Resolução de Conflitos",
+            content: `
+                <h2>3. Resolução de Conflitos e Clientes Difíceis</h2>
+                
+                <h3>📋 Método LEAP (para situações de alta tensão)</h3>
+                <p>Desenvolvido para desescalar conflitos, o LEAP é eficaz em qualquer canal:</p>
+                <ul>
+                    <li><strong>L - Listen (Ouça):</strong> deixe o cliente falar tudo sem interrupção</li>
+                    <li><strong>E - Empathize (Empatize):</strong> valide a emoção ("É compreensível que esteja irritado")</li>
+                    <li><strong>A - Ask (Pergunte):</strong> "O que seria uma solução aceitável para você agora?"</li>
+                    <li><strong>P - Produce (Produza):</strong> construa a solução juntos</li>
+                </ul>
+                
+                <div class="exemplo">
+                    🔥 <strong>Caso prático - cliente extremamente agressivo:</strong><br><br>
+                    Cliente: "VOCÊS SÃO UMA VERGONHA! VOU PROCESSAR!"<br><br>
+                    <strong>Resposta usando LEAP:</strong><br>
+                    "Escutei tudo o que você disse, e com razão você está indignado. Me diga, o que seria necessário agora para resolvermos isso da melhor forma? Vou pessoalmente cuidar do seu caso."
+                </div>
+                
+                <h3>🚫 O que NUNCA fazer</h3>
+                <ul>
+                    <li>❌ Revidar grosseria com grosseria</li>
+                    <li>❌ Usar respostas automáticas e frias</li>
+                    <li>❌ Transferir sem avisar</li>
+                    <li>❌ Prometer prazos que não pode cumprir</li>
+                </ul>
+                
+                <div class="check-concluido">
+                    <input type="checkbox" id="check3" onchange="marcarConcluido(3)">
+                    <label for="check3">✅ Marcar capítulo como concluído</label>
+                </div>
+            `
+        },
+        { // Capítulo 4 - Métricas
+            title: "4. Métricas, KPIs e Ferramentas",
+            content: `
+                <h2>4. Métricas, KPIs e Ferramentas do Suporte</h2>
+                
+                <h3>📊 As métricas que você PRECISA conhecer</h3>
+                
+                <h4>😊 CSAT (Customer Satisfaction Score)</h4>
+                <p>Pesquisa rápida após o atendimento: "De 0 a 5, como você avaliou nosso atendimento?" Meta: acima de 4,5.</p>
+                
+                <h4>🔄 FCR (First Contact Resolution)</h4>
+                <p>Resolução no primeiro contato – a métrica mais importante! Clientes não gostam de ter que ligar várias vezes.</p>
+                
+                <h4>⏱️ TMA (Tempo Médio de Atendimento)</h4>
+                <p>Cuidado: TMA baixo + FCR baixo = problema. É melhor demorar 10 minutos e resolver do que 2 minutos e o cliente ter que retornar.</p>
+                
+                <h4>📈 NPS (Net Promoter Score)</h4>
+                <p>Pergunta: "De 0 a 10, qual a chance de recomendar nossa empresa?" Promotores (9-10), Neutros (7-8), Detratores (0-6).</p>
+                
+                <div class="dica">
+                    💡 <strong>Dica estratégica:</strong> Não gerencie apenas números. Um cliente que recebeu um atendimento excepcional pode dar nota 10 mesmo com tempo alto.
+                </div>
+                
+                <div class="check-concluido">
+                    <input type="checkbox" id="check4" onchange="marcarConcluido(4)">
+                    <label for="check4">✅ Marcar capítulo como concluído</label>
+                </div>
+            `
+        },
+        { // Capítulo 5 - Autocuidado
+            title: "5. Autocuidado e Saúde Mental",
+            content: `
+                <h2>5. Autocuidado e Saúde Mental no Suporte</h2>
+                
+                <p>Atendimento ao cliente é uma das profissões com maior desgaste emocional. Profissionais de suporte têm 2x mais chance de desenvolver burnout do que a média.</p>
+                
+                <h3>🧘 Estratégias diárias de proteção mental</h3>
+                
+                <h4>Pausas obrigatórias</h4>
+                <p>5 minutos a cada 2 horas de atendimento. Levante, beba água, respire fundo.</p>
+                
+                <h4>Separação entre trabalho e vida pessoal</h4>
+                <p>Após o expediente: desligue notificações. Repita: "Aquilo foi sobre a empresa, não sobre mim."</p>
+                
+                <h4>Registro de frustrações</h4>
+                <p>Tenha um bloco de notas para escrever o que te irritou. Escrever externaliza o sentimento.</p>
+                
+                <div class="citacao">
+                    "Você não pode se dar ao luxo de absorver a energia negativa de cada cliente. Aprenda a deixar ir."
+                </div>
+                
+                <div class="check-concluido">
+                    <input type="checkbox" id="check5" onchange="marcarConcluido(5)">
+                    <label for="check5">✅ Marcar capítulo como concluído</label>
+                </div>
+            `
+        },
+        { // Capítulo 6 - Omnichannel
+            title: "6. Atendimento Omnichannel",
+            content: `
+                <h2>6. Atendimento Omnichannel e Multicanal</h2>
+                
+                <h3>📱 O que é omnichannel?</h3>
+                <p>Omnichannel é a integração perfeita entre todos os canais de atendimento: WhatsApp, chat, e-mail, telefone, redes sociais. O cliente começa em um canal e continua em outro sem precisar repetir a história.</p>
+                
+                <h3>Canais mais utilizados</h3>
+                <ul>
+                    <li><strong>WhatsApp:</strong> rápido, informal, alta conversão</li>
+                    <li><strong>Chat ao vivo:</strong> para dúvidas pontuais e rápidas</li>
+                    <li><strong>E-mail:</strong> para assuntos complexos que exigem registro</li>
+                    <li><strong>Telefone:</strong> para situações urgentes</li>
+                    <li><strong>Redes sociais:</strong> resposta pública rápida, migra para privado</li>
+                </ul>
+                
+                <div class="dica">
+                    💡 O cliente não deve repetir a história ao mudar de canal. Tenha um histórico unificado!
+                </div>
+                
+                <div class="check-concluido">
+                    <input type="checkbox" id="check6" onchange="marcarConcluido(6)">
+                    <label for="check6">✅ Marcar capítulo como concluído</label>
+                </div>
+            `
+        },
+        { // Capítulo 7 - Feedback e NPS
+            title: "7. Feedback e NPS",
+            content: `
+                <h2>7. Feedback e NPS (Net Promoter Score)</h2>
+                
+                <h3>⭐ Entendendo o NPS</h3>
+                <p>O NPS mede a lealdade do cliente através da pergunta: "De 0 a 10, qual a chance de você recomendar nossa empresa para um amigo?"</p>
+                
+                <ul>
+                    <li><strong>Promotores (9-10):</strong> clientes fiéis que promovem sua marca</li>
+                    <li><strong>Neutros (7-8):</strong> satisfeitos mas indiferentes, vulneráveis à concorrência</li>
+                    <li><strong>Detratores (0-6):</strong> clientes insatisfeitos que podem prejudicar sua reputação</li>
+                </ul>
+                
+                <h3>📝 Como calcular o NPS</h3>
+                <p>% Promotores - % Detratores = NPS (varia de -100 a +100). Um NPS acima de 50 é considerado excelente.</p>
+                
+                <div class="exemplo">
+                    📊 <strong>Exemplo:</strong> 60% promotores, 20% detratores → NPS = 40 (bom)<br>
+                    80% promotores, 5% detratores → NPS = 75 (excelente)
+                </div>
+                
+                <h3>🔄 Fechando o ciclo do feedback</h3>
+                <p>O mais importante: <strong>responder o feedback</strong>. Um cliente detrator que recebe um retorno humanizado muitas vezes vira promotor.</p>
+                
+                <div class="exemplo">
+                    📧 <strong>Exemplo de resposta a um detrator:</strong><br>
+                    "Olá Carlos, agradecemos muito seu feedback. Vimos que sua nota foi baixa e queremos entender melhor o que aconteceu para melhorarmos. Podemos conversar em 5 minutos?"
+                </div>
+                
+                <div class="check-concluido">
+                    <input type="checkbox" id="check7" onchange="marcarConcluido(7)">
+                    <label for="check7">✅ Marcar capítulo como concluído</label>
+                </div>
+            `
+        },
+        { // Capítulo 8 - LGPD
+            title: "8. LGPD no Atendimento",
+            content: `
+                <h2>8. LGPD no Atendimento ao Cliente</h2>
+                
+                <h3>🔒 O que é a LGPD?</h3>
+                <p>A Lei Geral de Proteção de Dados (Lei 13.709/2018) regulamenta o tratamento de dados pessoais no Brasil. No atendimento ao cliente, isso tem implicações diretas.</p>
+                
+                <h3>📋 Boas práticas para o atendimento</h3>
+                <ul>
+                    <li><strong>Coleta mínima:</strong> só peça dados realmente necessários</li>
+                    <li><strong>Consentimento claro:</strong> informe para que os dados serão usados</li>
+                    <li><strong>Segurança:</strong> não anote dados sensíveis em post-its ou arquivos não criptografados</li>
+                    <li><strong>Compartilhamento interno:</strong> apenas quem precisa atender o cliente deve ter acesso</li>
+                </ul>
+                
+                <div class="atencao">
+                    ⚠️ <strong>Cuidado!</strong> Nunca confirme dados de um cliente para outra pessoa sem verificação de identidade. Isso viola a LGPD e pode gerar multas.
+                </div>
+                
+                <div class="dica">
+                    💡 Frase padrão para treinar a equipe: "Para sua segurança, preciso confirmar algumas informações antes de prosseguir."
+                </div>
+                
+                <div class="check-concluido">
+                    <input type="checkbox" id="check8" onchange="marcarConcluido(8)">
+                    <label for="check8">✅ Marcar capítulo como concluído</label>
+                </div>
+            `
+        },
+        { // Capítulo 9 - Atendimento Proativo
+            title: "9. Atendimento Proativo",
+            content: `
+                <h2>9. Atendimento Proativo</h2>
+                
+                <h3>🚀 O que é atendimento proativo?</h3>
+                <p>É antecipar problemas antes que o cliente reclame. Em vez de esperar o cliente vir até você, você vai até ele com soluções ou informações úteis.</p>
+                
+                <h3>Exemplos de atendimento proativo</h3>
+                <ul>
+                    <li>📱 Enviar um WhatsApp avisando sobre instabilidade no sistema antes que o cliente perceba</li>
+                    <li>✉️ E-mail com dicas de uso do produto após a compra</li>
+                    <li>🔔 Notificar sobre atraso na entrega com novo prazo, sem o cliente precisar cobrar</li>
+                    <li>📞 Ligar para cliente que teve um problema recente para verificar se está tudo resolvido</li>
+                </ul>
+                
+                <div class="exemplo">
+                    🎯 <strong>Exemplo prático de atendimento proativo:</strong><br><br>
+                    "Olá Ana, identificamos que você tentou fazer um pagamento ontem e não conseguiu. Já resolvemos a instabilidade. Você gostaria de tentar novamente agora com 10% de desconto pelo transtorno?"
+                </div>
+                
+                <div class="dica">
+                    💡 Clientes atendidos proativamente têm 3x mais chances de se tornarem promotores da marca.
+                </div>
+                
+                <div class="check-concluido">
+                    <input type="checkbox" id="check9" onchange="marcarConcluido(9)">
+                    <label for="check9">✅ Marcar capítulo como concluído</label>
+                </div>
+            `
+        },
+        { // Capítulo 10 - Glossário
+            title: "10. Glossário Completo",
+            content: `
+                <h2>10. Glossário Completo de Suporte ao Cliente</h2>
+                
+                <div class="glossario-grid">
+                    <div class="glossario-termo"><strong>Backlog:</strong> Fila de tickets aguardando atendimento</div>
+                    <div class="glossario-termo"><strong>CSAT:</strong> Satisfação do cliente medida por pesquisa pós-atendimento</div>
+                    <div class="glossario-termo"><strong>Detrator:</strong> Cliente que dá nota 0-6 no NPS</div>
+                    <div class="glossario-termo"><strong>Empatia:</strong> Capacidade de compreender a emoção do outro</div>
+                    <div class="glossario-termo"><strong>FCR:</strong> Resolução no primeiro contato</div>
+                    <div class="glossario-termo"><strong>GDPR:</strong> Regulamento Europeu de Proteção de Dados</div>
+                    <div class="glossario-termo"><strong>Help Desk:</strong> Sistema de gerenciamento de atendimentos</div>
+                    <div class="glossario-termo"><strong>KPI:</strong> Indicador-chave de desempenho</div>
+                    <div class="glossario-termo"><strong>LGPD:</strong> Lei Geral de Proteção de Dados (Brasil)</div>
+                    <div class="glossario-termo"><strong>NPS:</strong> Net Promoter Score - métrica de lealdade</div>
+                    <div class="glossario-termo"><strong>Omnichannel:</strong> Integração entre todos os canais de atendimento</div>
+                    <div class="glossario-termo"><strong>Promotor:</strong> Cliente que dá nota 9-10 no NPS</div>
+                    <div class="glossario-termo"><strong>SLA:</strong> Acordo de Nível de Serviço (prazos)</div>
+                    <div class="glossario-termo"><strong>TMA:</strong> Tempo Médio de Atendimento</div>
+                    <div class="glossario-termo"><strong>Ticket:</strong> Registro de uma solicitação de atendimento</div>
+                    <div class="glossario-termo"><strong>Upselling:</strong> Venda de um produto/serviço superior durante o atendimento</div>
+                </div>
+                
+                <div class="check-concluido">
+                    <input type="checkbox" id="check10" onchange="marcarConcluido(10)">
+                    <label for="check10">✅ Marcar capítulo como concluído</label>
+                </div>
+            `
+        }
+    ];
+
+    // Gerar botões de navegação e carregar conteúdo
+    const navContainer = document.getElementById('chapterNav');
+    const contentContainer = document.getElementById('contentArea');
+    
+    // Criar botões
+    chaptersData.forEach((chapter, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'chapter-btn';
+        btn.textContent = index === 0 ? chapter.title : chapter.title;
+        btn.onclick = () => showChapter(index);
+        navContainer.appendChild(btn);
+        
+        // Criar div do capítulo
+        const chapterDiv = document.createElement('div');
+        chapterDiv.className = 'chapter';
+        chapterDiv.id = `chapter${index}`;
+        chapterDiv.innerHTML = chapter.content;
+        contentContainer.appendChild(chapterDiv);
+    });
+    
+    // Navegação
+    let currentChapter = 0;
+    const chapters = document.querySelectorAll('.chapter');
+    const navBtns = document.querySelectorAll('.chapter-btn');
+    
+    function showChapter(index) {
+        chapters.forEach((ch, i) => {
+            ch.classList.toggle('active-chapter', i === index);
+        });
+        navBtns.forEach((btn, i) => {
+            btn.classList.toggle('active', i === index);
+        });
+        currentChapter = index;
+        localStorage.setItem('lastChapter', index);
+        atualizarProgressoBarra();
+    }
+    
+    // Funções de navegação globais
+    window.irProximo = function(atual) {
+        if (atual < chaptersData.length - 1) showChapter(atual + 1);
+    };
+    
+    window.irAnterior = function(atual) {
+        if (atual > 0) showChapter(atual - 1);
+    };
+    
+    // Progresso dos checkboxes
+    function marcarConcluido(chapterId) {
+        const checkbox = document.getElementById(`check${chapterId}`);
+        localStorage.setItem(`capitulo_${chapterId}`, checkbox.checked);
+        atualizarProgressoBarra();
+    }
+    
+    function carregarProgresso() {
+        for (let i = 0; i <= 10; i++) {
+            const saved = localStorage.getItem(`capitulo_${i}`);
+            if (saved === "true") {
+                const cb = document.getElementById(`check${i}`);
+                if (cb) cb.checked = true;
+            }
+        }
+        atualizarProgressoBarra();
+    }
+    
+    function atualizarProgressoBarra() {
+        let concluidos = 0;
+        for (let i = 0; i <= 10; i++) {
+            const saved = localStorage.getItem(`capitulo_${i}`);
+            if (saved === "true") concluidos++;
+        }
+        const percentual = (concluidos / 11) * 100;
+        document.getElementById('progressFill').style.width = percentual + '%';
+    }
+    
+    // Sumário interativo
+    document.querySelectorAll('.sumario-item').forEach(item => {
+        item.addEventListener('click', () => {
+            const chapterIndex = parseInt(item.getAttribute('data-chapter'));
+            showChapter(chapterIndex);
+        });
+    });
+    
+    // Adicionar botões de navegação nos capítulos
+    chaptersData.forEach((_, index) => {
+        const chapterDiv = document.getElementById(`chapter${index}`);
+        if (chapterDiv) {
+            const navDiv = document.createElement('div');
+            navDiv.className = 'footer-nav';
+            navDiv.innerHTML = `
+                ${index > 0 ? '<button class="nav-btn" onclick="irAnterior(' + index + ')">← Anterior</button>' : '<span></span>'}
+                ${index < chaptersData.length - 1 ? '<button class="nav-btn" onclick="irProximo(' + index + ')">Próximo →</button>' : '<span></span>'}
+            `;
+            chapterDiv.appendChild(navDiv);
+        }
+    });
+    
+    // Carregar último capítulo
+    const savedChapter = localStorage.getItem('lastChapter');
+    if (savedChapter !== null) showChapter(parseInt(savedChapter));
+    else showChapter(0);
+    carregarProgresso();
+    
+    // Chat IA
+    window.sendChat = async function() {
+        const input = document.getElementById('chatInput');
+        const msg = input.value.trim();
+        if (!msg) return;
+        
+        const chatDiv = document.getElementById('chatMessages');
+        const userMsgDiv = document.createElement('div');
+        userMsgDiv.className = 'msg-user';
+        userMsgDiv.innerText = msg;
+        chatDiv.appendChild(userMsgDiv);
+        input.value = '';
+        
+        let reply = "Ótima pergunta! Estou aqui para ajudar com conteúdos de suporte ao cliente. Pode perguntar sobre empatia, métricas, conflitos, LGPD, NPS, omnichannel ou qualquer outro tema da apostila.";
+        const lowerMsg = msg.toLowerCase();
+        
+        if (lowerMsg.includes('empatia')) reply = "Empatia é a habilidade de compreender a emoção do outro. Frases como 'Compreendo sua frustração' fazem toda diferença no atendimento.";
+        else if (lowerMsg.includes('nps')) reply = "NPS mede lealdade: 'Qual a chance de recomendar?'. Promotores (9-10), Neutros (7-8), Detratores (0-6). O NPS ideal é acima de 50.";
+        else if (lowerMsg.includes('fcr')) reply = "FCR (First Contact Resolution) significa resolver no primeiro contato. É a métrica mais importante porque evita retrabalho.";
+        else if (lowerMsg.includes('lgpd')) reply = "LGPD: Lei Geral de Proteção de Dados. No atendimento, só colete dados necessários, tenha consentimento e nunca compartilhe informações sem verificação.";
+        else if (lowerMsg.includes('conflito') || lowerMsg.includes('cliente difícil')) reply = "Use o método LEAP: Listen (ouça), Empathize (empate), Ask (pergunte a solução), Produce (produza juntos). Nunca revide grosseria.";
+        else if (lowerMsg.includes('omnichannel')) reply = "Omnichannel integra todos os canais. O cliente começa no WhatsApp, continua no chat e você vê o histórico completo.";
+        else if (lowerMsg.includes('autocuidado')) reply = "Autocuidado em suporte: pausas a cada 2h, não leve problemas para casa, registre frustrações e converse com colegas.";
+        
+        const botMsgDiv = document.createElement('div');
+        botMsgDiv.className = 'msg-bot';
+        botMsgDiv.innerText = reply;
+        chatDiv.appendChild(botMsgDiv);
+        chatDiv.scrollTop = chatDiv.scrollHeight;
+    };
+    
+    document.getElementById('chatInput').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') sendChat();
+    });
+    
+    window.toggleChat = function() {
+        const chat = document.getElementById('chatFloat');
+        chat.classList.toggle('minimized');
+    };
+</script>
+</body>
+</html>
